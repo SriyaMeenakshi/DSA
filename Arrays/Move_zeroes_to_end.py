@@ -1,0 +1,16 @@
+"""
+Given an integer array nums, move all 0's to the end of it while maintaining the relative order of the non-zero elements.
+"""
+nums=input("Enter the array elements separated by space: ").split()
+nums=[int(x) for x in nums]
+j=-1
+for i in range(len(nums)):
+    if nums[i]==0:
+        j=i
+        break
+if j!=-1:
+    for i in range(j+1,len(nums)):
+        if nums[i]!=0:
+            nums[i],nums[j]=nums[j],nums[i]
+            j+=1
+print("The array after moving zeroes to the end is:", nums)
